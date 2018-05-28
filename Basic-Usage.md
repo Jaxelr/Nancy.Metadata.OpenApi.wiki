@@ -6,22 +6,31 @@ Define a document module must that will be the uri where the service will expose
 using Nancy.Metadata.OpenApi.Model;
 using Nancy.Metadata.OpenApi.Modules;
 
-public class DocsModule : OpenApiDocsModuleBase 
+public class DocsModule : OpenApiDocsModuleBase
 {
     //Could be an array of Servers.
-    public static Server Server 
-        => new Server() { Description = "My Descripton", Url = "http://localhost:5000/" };
+    public static Server Server => 
+        new Server()
+        {
+            Description = "My Description",
+            Url = "http://localhost:5000/"
+        };
 
-    public static string[] Tags => new string[] { "sample", "openapi" };
-    
+    //Document Tags
+    public static string[] Tags => 
+        new string[] 
+        {
+            "sample",
+            "openapi"
+        };
+
     public DocsModule(IRouteCacheProvider routeCacheProvider) :
         base(routeCacheProvider,
-        "/api/docs/openapi.json",       //Document location path
-        "My API ",                      //Api Title 
+        "/docs/openapi.json",       //Document location path
+        "My API ",                      //Api Title
         "v1.0",                         //Version of the Api
-        Server,
-        "/api",                         //Base url
-        Tags)                           //Document Tags
+        host: Server,
+        tags: Tags)
     {
     }
 }
@@ -47,6 +56,7 @@ Lets consider the following Nancy module created on an assembly:
 
 ```C#
 using Nancy;
+using System.ComponentModel.DataAnnotations;
 
 public class SampleModule : NancyModule
 {
@@ -68,6 +78,7 @@ public class SampleModule : NancyModule
 
 public class SimpleResponseModel
 {
+    [Required]
     public string Hello { get; set; }
 }
 ```
@@ -79,13 +90,72 @@ using Nancy.Metadata.Modules;
 using Nancy.Metadata.OpenApi.Core;
 using Nancy.Metadata.OpenApi.Fluent;
 
-public class MyMetadataModule : MetadataModule<OpenApiRouteMetadata>
+public class SampleMetadataModule : MetadataModule<OpenApiRouteMetadata>
 {
-    public MyMetadataModule()
+    public SampleMetadataModule()
     {
         Describe["Hello"] = desc => new OpenApiRouteMetadata(desc)
-            .With(i => i.WithResponseModel("200", typeof(SimpleResponseModel), "Sample response")
-                        .WithSummary("Simple GET example"));
+            .With(i => i.WithResponseModel("200", 
+                         typeof(SimpleResponseModel), 
+                         "Sample response")
+                        .WithSummary("Example"));
     }
+}
+```
+
+Something to note here, the MetadataModule _*MUST*_ have the same name as the NancyModule plus the word Metadata, this is the convention nancy provides for associating each module to its metadata module.
+
+Once this is wired up, the library will automatically pick up the information and generate it on the docs path we established above, similar to this:
+
+```json
+{
+  "openapi": "3.0.0",
+  "info": {
+    "version": "v1.0",
+    "title": "My API "
+  },
+  "servers": [
+    {
+      "url": "http://localhost:5000/",
+      "description": "My Description"
+    }
+  ],
+  "paths": {
+    "/hello": {
+      "get": {
+        "summary": "Simple GET example",
+        "responses": {
+          "200": {
+            "description": "Sample response",
+            "schema": {
+              "$ref": "#/components/schemas/SimpleResponseModel"
+            }
+          }
+        },
+        "operationId": "Hello"
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "SimpleResponseModel": {
+        "title": "SimpleResponseModel",
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "Hello"
+        ],
+        "properties": {
+          "Hello": {
+            "type": "string"
+          }
+        }
+      }
+    }
+  },
+  "tags": [
+    "sample",
+    "openapi"
+  ]
 }
 ```
