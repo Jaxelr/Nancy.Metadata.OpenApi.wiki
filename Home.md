@@ -2,7 +2,19 @@ This library is an implementation of the [OpenApi Specification version 3.0](htt
 
 ## Target
 
-Currently works with Nancy 1.4.4 plus 2.0-clinteaswood.
+Currently works with Nancy 1.4.4+ (including 2.0-clinteaswood)
+
+## Installation
+
+```powershell
+PM> Install-Package Nancy.Metadata.OpenApi
+```
+
+This library uses the Nancy.Metadata.Module which can be installed via nuget:
+
+```powershell
+PM> Install-Package Nancy.Metadata.Modules 
+```
 
 ## Dependencies
 
@@ -12,7 +24,7 @@ This library depends on:
 * [Newtonsoft.Json](https://github.com/JamesNK/Newtonsoft.Json)
 * [NJsonSchema](https://github.com/NJsonSchema/NJsonSchema)
 
-Its worth considering that the current spec of OpenApi allows for the result structure to be returned using yaml or json, but json was preferred for this implementation since it comforts to Nancy ideally with a json serializer included.
+Its worth considering that the current spec of OpenApi allows for the result structure to be returned using yaml or json, but json was preferred for this implementation since Nancy includes by default a json serializer. 
 
 ## Samples
 
