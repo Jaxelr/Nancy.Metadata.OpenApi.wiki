@@ -1,5 +1,3 @@
-# Constructor Usage
-
 Define a document module must that will be the uri where the service will expose the metadata information. This definition is currently returned as a json object.
 
 ```C#
