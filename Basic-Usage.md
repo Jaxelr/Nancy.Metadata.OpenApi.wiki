@@ -15,12 +15,15 @@ public class DocsModule : OpenApiDocsModuleBase
         };
 
     //Document Tags
-    public static string[] Tags => 
-        new string[] 
-        {
-            "sample",
-            "openapi"
-        };
+    public static Tag[] Tag => 
+        new Tag[] 
+        { 
+             new Tag() 
+             { 
+                 Name = "Sample", 
+                 Description = "This Describes a Sample Tag Info Description" 
+             }
+         };
 
     public DocsModule(IRouteCacheProvider routeCacheProvider) :
         base(routeCacheProvider,
@@ -96,7 +99,8 @@ public class SampleMetadataModule : MetadataModule<OpenApiRouteMetadata>
             .With(i => i.WithResponseModel("200", 
                          typeof(SimpleResponseModel), 
                          "Sample response")
-                        .WithSummary("Example"));
+                        .WithSummary("Example")
+                        .WithDescription("This is a simple request", "Sample"));
     }
 }
 ```
@@ -110,23 +114,27 @@ Once this is wired up, the library will automatically pick up the information an
   "openapi": "3.0.0",
   "info": {
     "version": "v1.0",
-    "title": "My API "
+    "title": "Sample API documentation"
   },
   "servers": [
     {
-      "url": "http://localhost:5000/",
+      "url": "http://localhost:19562/",
       "description": "My Description"
     }
   ],
   "paths": {
     "/hello": {
       "get": {
+        "tags": [
+          "Sample"
+        ],
         "summary": "Simple GET example",
+        "description": "This is a simple request",
         "responses": {
           "200": {
             "description": "Sample response",
             "schema": {
-              "$ref": "#/components/schemas/SimpleResponseModel"
+              "$ref": "#/components/schemas/Nancy.Metadata.OpenApi.DemoApplication.Model.SimpleResponseModel"
             }
           }
         },
@@ -136,8 +144,8 @@ Once this is wired up, the library will automatically pick up the information an
   },
   "components": {
     "schemas": {
-      "SimpleResponseModel": {
-        "title": "SimpleResponseModel",
+      "Nancy.Metadata.OpenApi.DemoApplication.Model.SimpleResponseModel": {
+        "title": "Nancy.Metadata.OpenApi.DemoApplication.Model.SimpleResponseModel",
         "type": "object",
         "additionalProperties": false,
         "required": [
@@ -152,8 +160,10 @@ Once this is wired up, the library will automatically pick up the information an
     }
   },
   "tags": [
-    "sample",
-    "openapi"
+    {
+      "name": "Sample",
+      "description": "This Describes a Sample Tag Info Description"
+    }
   ]
 }
 ```
