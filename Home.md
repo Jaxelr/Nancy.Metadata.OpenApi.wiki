@@ -28,4 +28,4 @@ Its worth considering that the current spec of OpenApi allows for the result str
 
 ## Samples
 
-Some sample demo applications exists, check under the [samples folder](https://github.com/Jaxelr/Nancy.Metadata.OpenApi/tree/master/samples).
+Some sample demo applications exists, refer to the [samples folder](https://github.com/Jaxelr/Nancy.Metadata.OpenApi/tree/master/samples).
