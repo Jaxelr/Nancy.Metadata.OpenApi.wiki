@@ -2,7 +2,7 @@ This library is an implementation of the [OpenApi Specification version 3.0](htt
 
 ## Target
 
-Currently works with Nancy 1.4.4+ (including 2.0-clinteaswood)
+Currently works with the latest stable of Nancy 1.4.4+, but is also compatible with the prerelease versions (including 2.0-clinteaswood)
 
 ## Installation
 
