@@ -24,7 +24,7 @@ This library depends on:
 * [Newtonsoft.Json](https://github.com/JamesNK/Newtonsoft.Json)
 * [NJsonSchema](https://github.com/NJsonSchema/NJsonSchema)
 
-Its worth considering that the current spec of OpenApi allows for the result structure to be returned using yaml or json, but json was preferred for this implementation since Nancy includes by default a json serializer. 
+Its worth considering that the current spec of OpenApi allows for the result structure to be returned using yaml or json, but json was preferred for this implementation since Nancy includes by default a json serializer (Newtonsoft). 
 
 ## Samples
 
