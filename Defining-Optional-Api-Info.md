@@ -77,7 +77,7 @@ These will result in the following chunk of json to be added on your doc file:
     "contact": {
       "name": "Contact Information",
       "url": "https://jaxelr.github.io",
-      "email": "jaxelrojas@email.com"
+      "email": "myemail@email.com"
     },
     "license": {
       "name": "MIT",
