@@ -1,4 +1,4 @@
-The basic document can be generated using the inheritance of the OpenApiDocsModuleBase:
+The basic openapi document is generated using the inheritance from the OpenApiDocsModuleBase (calling the base class implementation):
 
 ```C#
 using Nancy.Metadata.OpenApi.Model;
@@ -59,6 +59,31 @@ The constructor can be modified to add information relevant to the API, like so:
 
 The available information to be added includes:
 
-* License info
-* Contact Info
-* Any External Doc (can be a detailed spec, tutorial or any external doc
+* License information
+* Contact information
+* Any External document (can be a detailed spec, tutorial or other)
+
+These will result in the following chunk of json to be added on your doc file:
+
+```json
+{
+  "openapi": "3.0.0",
+  "info": {
+    "version": "v1.0",
+    "title": "Sample API documentation",
+    "contact": {
+      "name": "Contact Information",
+      "url": "https://jaxelr.github.io",
+      "email": "jaxelrojas@email.com"
+    },
+    "license": {
+      "name": "MIT",
+      "url": "https://opensource.org/licenses/MIT"
+    }
+  },
+  "externalDocs": {
+    "description": "This is an external doc, maybe a tutorial or a specification doc.",
+    "url": "https://jaxelr.github.io"
+  }
+}
+```
