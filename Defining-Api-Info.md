@@ -47,13 +47,16 @@ The constructor can be modified to add information relevant to the API, like so:
                 tags: Tag)
         {
             //Optional Contact information.
-            WithContact("Contact Information", "myemail@email.com", "https://jaxelr.github.io");
+            WithContact("Contact Information", 
+                        "myemail@email.com", 
+                        "https://jaxelr.github.io");
 
             //Optional License information.
             WithLicense("MIT", "https://opensource.org/licenses/MIT");
 
             //Optional External Document Information.
-            WithExternalDocument("This is an external doc", "https://jaxelr.github.io");
+            WithExternalDocument("This is an external doc", 
+                                 "https://jaxelr.github.io");
         }
 ```
 
