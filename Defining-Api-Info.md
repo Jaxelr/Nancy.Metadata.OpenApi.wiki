@@ -35,7 +35,7 @@ public class DocsModule : OpenApiDocsModuleBase
 }
 ```
 
-The constructor can be modified to add information relevant to the API, like so:
+The constructor can be modified to add information relevant to the API, which is OpenApi standard, like the following example:
 
 ```C#
         public DocsModule(IRouteCacheProvider routeCacheProvider) :
