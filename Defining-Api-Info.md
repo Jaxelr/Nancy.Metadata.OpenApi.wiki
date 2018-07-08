@@ -82,7 +82,7 @@ These will result in the following chunk of json to be added on your doc file:
     }
   },
   "externalDocs": {
-    "description": "This is an external doc, maybe a tutorial or a specification doc.",
+    "description": "This is an external doc",
     "url": "https://jaxelr.github.io"
   }
 }
