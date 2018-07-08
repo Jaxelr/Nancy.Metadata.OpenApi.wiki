@@ -49,6 +49,10 @@ The inheritance from the `OpenApiDocsModuleBase` is done to access the documenta
 | Host/s | An object representing the url/environment of the plausible endpoints of the service | false | 
 | Tags | Tags pertinent to the service | false |
 
+**On Tags:** It is worth nothing that Tags are useful for the convenience of organizing operations on cohesive models, and even though they are optional, i would recommend defining them even if all operations have the same tag name. 
+
+
+
 ## Adding Modules
 
 In order to assign the information relevant to the Nancy methods/endpoints we have to describe them using the metadata module.
