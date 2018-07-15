@@ -66,7 +66,7 @@ The available information to be added includes:
 * Contact information
 * Any External document (can be a detailed spec, tutorial or other)
 
-These will result in the following chunk of json to be added on your doc file:
+The result will look somewhat similar to the following chunk of json:
 
 ```json
 {
