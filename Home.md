@@ -1,4 +1,4 @@
-This library is an implementation of the [OpenApi Specification version 3.0](https://github.com/OAI/OpenAPI-Specification/blob/master/versions/3.0.1.md) for usage with the [Nancy](https://github.com/NancyFx/Nancy) web framework. 
+This library is an implementation of the [OpenApi Specification version 3.0](https://github.com/OAI/OpenAPI-Specification/blob/master/versions/3.0.2.md) for usage with the [Nancy](https://github.com/NancyFx/Nancy) web framework. 
 
 ## Target
 
