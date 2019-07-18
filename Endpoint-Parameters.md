@@ -12,7 +12,7 @@ public class SampleMetadataModule : MetadataModule<OpenApiRouteMetadata>
                         .WithSummary("Example")
                         .WithDescription("This is a simple request", "Sample")
                         .WithRequestParameter("myparam", type: typeof(string))); 
-                        //Above line Added for usage
+                        //Above line added for usage example
     }
 }
 ```
@@ -27,3 +27,5 @@ the method contains the following parameters:
 | description | A description of the request parameter | string | false |
 | loc | An enumerate with the plausible locations of the parameter (Path, Header, Query, Cookie), defaults to Path | enum | false |
 | deprecated | A flag to indicate if the parameter is now deprecated, defaults to false| bool | false |
+
+For further information, check the samples included.
