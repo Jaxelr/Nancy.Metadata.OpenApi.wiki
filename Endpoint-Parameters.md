@@ -11,7 +11,8 @@ public class SampleMetadataModule : MetadataModule<OpenApiRouteMetadata>
                          "Sample response")
                         .WithSummary("Example")
                         .WithDescription("This is a simple request", "Sample")
-                        .WithRequestParameter("myparam", type: typeof(string))); //Line Added to sample
+                        .WithRequestParameter("myparam", type: typeof(string))); 
+                        //Above line Added for usage
     }
 }
 ```
