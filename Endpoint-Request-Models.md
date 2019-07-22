@@ -24,7 +24,7 @@ the method definition contains the following parameters:
 | Parameter| Definition | Type | Required | 
 | :---: | :---- | :---- | :----: | 
 | requestType | The type of the parameter to add | Type | true |
-| description | A description of the request parameter | string | false |
-| required | Indicates if the parameter is required or optional, defaults to require | bool | false | 
+| description | A description of the request model | string | false |
+| required | Indicates if the model is required or optional, defaults to require | bool | false | 
 
 For further information, check the samples included.
