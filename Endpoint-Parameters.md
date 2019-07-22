@@ -1,4 +1,6 @@
-For the define endpoints like the ones, for example, described as part of the [basic Api usage](https://github.com/Jaxelr/Nancy.Metadata.OpenApi/wiki/Basic-Usage) we can add the option of Request Parameters. The usage is as follows:
+Endpoints like the ones, for example, described as part of the [basic Api usage](https://github.com/Jaxelr/Nancy.Metadata.OpenApi/wiki/Basic-Usage) can add Request Parameters. These are used to describe the plausible transportation of information on the different types of format that are included as part of an HTTP request. 
+
+The usage of the definition is the following:
 
 ```C#
 public class SampleMetadataModule : MetadataModule<OpenApiRouteMetadata>
@@ -17,7 +19,7 @@ public class SampleMetadataModule : MetadataModule<OpenApiRouteMetadata>
 }
 ```
 
-the method contains the following parameters:
+the method's definition contains the following parameters:
 
 | Parameter| Definition | Type | Required | 
 | :---: | :---- | :---- | :----: | 
