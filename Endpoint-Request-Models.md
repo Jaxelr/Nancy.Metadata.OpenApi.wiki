@@ -27,4 +27,4 @@ the method definition contains the following parameters:
 | description | A description of the request model | string | false |
 | required | Indicates if the model is required or optional, defaults to require | bool | false | 
 
-For further information, check the samples included.
+For further information, check the samples included as part of the solution.
