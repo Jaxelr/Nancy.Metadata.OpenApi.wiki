@@ -30,4 +30,4 @@ the method's definition contains the following parameters:
 | loc | An enumerate with the plausible locations of the parameter (Path, Header, Query, Cookie), defaults to Path | enum | false |
 | deprecated | A flag to indicate if the parameter is now deprecated, defaults to false| bool | false |
 
-For further information, check the samples included.
+For further information, check the samples included as part of the solution.
