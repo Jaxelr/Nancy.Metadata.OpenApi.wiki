@@ -6,10 +6,7 @@ public class SampleMetadataModule : MetadataModule<OpenApiRouteMetadata>
     public SampleMetadataModule()
     {
         Describe["Hello"] = desc => new OpenApiRouteMetadata(desc)
-            .With(i => i.WithResponseModel("200", 
-                         typeof(SimpleResponseModel), 
-                         "Sample response")
-                        .WithSummary("Example")
+            .With(i => i.WithSummary("Example")
                         .WithDescription("This is a simple request", "Sample")); 
     }
 }
