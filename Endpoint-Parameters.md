@@ -1,4 +1,4 @@
-Endpoints like the ones, for example, described as part of the [basic Api usage](https://github.com/Jaxelr/Nancy.Metadata.OpenApi/wiki/Basic-Usage) can add Request Parameters. These are used to describe the plausible transportation of information on the different types of format that are included as part of an HTTP request. 
+Our Endpoints can include Request Parameters as part of their definition. These are used to convey information on the different types of formats and locations that could include relevant props included as part of an HTTP request. 
 
 The usage of the definition is the following:
 
