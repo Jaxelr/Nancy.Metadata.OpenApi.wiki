@@ -1,6 +1,6 @@
 Each endpoint can optionally have a defined request model, which is define as part of a component on the openapi spec.
 
-To define a request model on the endpoint the usage is the following (this example is based on the [basic Api usage wiki page](https://github.com/Jaxelr/Nancy.Metadata.OpenApi/wiki/Basic-Usage)):
+To define a request model on the endpoint the usage is the following:
 
 ```C#
 public class SampleMetadataModule : MetadataModule<OpenApiRouteMetadata>
@@ -18,6 +18,8 @@ public class SampleMetadataModule : MetadataModule<OpenApiRouteMetadata>
     }
 }
 ```
+
+**Note:** Get requests dont include a request model since the GET implies no body. This is describes as part of the HTTP standard.
 
 the method definition contains the following parameters:
 
